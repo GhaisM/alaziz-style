@@ -7,7 +7,7 @@ A skill for Claude that makes websites, apps and games feel exclusive, expensive
 ![The entrance of a board game, before and after](docs/before-after-entrance.webp)
 ![The board itself, before and after](docs/before-after-game.webp)
 
-*Sarpspoly, the online board game this style grew out of. Left: the first version. Right: today. The same town, the same squares and the same prices.*
+*Sarpspoly, the online board game this style grew out of. Left: the first version. Right: today. The same town, the same squares and the same prices. The game is in Norwegian; its text is translated for these pictures.*
 
 ## What it does
 
