@@ -1,0 +1,7 @@
+{
+  "name": "alaziz-style",
+  "owner": { "name": "Alaziz-Style" },
+  "plugins": [
+    { "name": "alaziz-style", "source": "./", "description": "Gives websites, apps and games an exclusive, calm and expensive look." }
+  ]
+}

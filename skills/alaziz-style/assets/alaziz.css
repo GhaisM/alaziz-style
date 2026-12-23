@@ -1,0 +1,85 @@
+/* alaziz-style: one strong, expensive element shines and the rest is calm.
+   <html data-alaziz="quiet|clear|full" data-palette="emerald|plum|lapis|oxblood|graphite|ivory|pearl">
+   Everything is steered by the variables below, so a site keeps its own markup and only borrows what it needs.
+   A colour the owner already has: --brand (and --on-brand for the words on it) goes on the main button.
+   Delete the palettes, strengths and fonts the site does not use. */
+@font-face { font-family: "Cinzel"; src: url("fonts/cinzel-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond.woff2") format("woff2"); font-weight: 400 700; font-display: swap; size-adjust: 112%; }
+
+:root {
+  --bg: #071a15; --surface: #0c2a21; --raised: #13392e; --ink: #f1ebdd; --soft: #b7c4b8; --metal: #d8bd84; --metal-hi: #f6e6bd; --metal-lo: #94743c; --on-metal: #17130a; --accent: #57b08c; --dark: 1;
+  --title: "Cinzel", "Times New Roman", serif; --name: "Fraunces", Georgia, serif; --text: "EB Garamond", Georgia, serif;
+  --step--1: .9rem; --step-0: 1.0625rem; --step-1: 1.3rem; --step-2: clamp(1.55rem, 1.2rem + 1.4vw, 2.1rem); --step-3: clamp(2.1rem, 1.4rem + 3vw, 3.5rem);
+  --gap: clamp(1rem, .7rem + 1.2vw, 1.6rem); --room: clamp(3.5rem, 2rem + 6vw, 7.5rem); --corner: 3px;
+  --settle: cubic-bezier(.22, .8, .25, 1); --pace: .32s; /* Heavy things start slowly, land softly and never bounce */
+  --hairline: color-mix(in srgb, var(--metal) 34%, transparent); --lift: 0 1px 0 #ffffff0d inset, 0 18px 40px -22px #000c;
+}
+[data-palette="plum"] { --bg: #140a1c; --surface: #21102e; --raised: #311a44; --ink: #f3ebf1; --soft: #c5b6cc; --metal: #dcc08a; --metal-hi: #f8e8c2; --metal-lo: #98783f; --accent: #b98ae0; }
+[data-palette="lapis"] { --bg: #08111f; --surface: #0e1d35; --raised: #17294a; --ink: #edf0f4; --soft: #b0bdce; --metal: #d6c08f; --metal-hi: #f4e8c8; --metal-lo: #917a48; --accent: #7fa9e6; }
+[data-palette="oxblood"] { --bg: #16070b; --surface: #270c14; --raised: #3a121d; --ink: #f6ece8; --soft: #d0b7b5; --metal: #dcbc8c; --metal-hi: #f8e4bf; --metal-lo: #99743f; --accent: #e0808c; }
+[data-palette="graphite"] { --bg: #0e0f11; --surface: #17191c; --raised: #24272c; --ink: #eeede9; --soft: #b4b6b7; --metal: #cdd1d4; --metal-hi: #f7f9fa; --metal-lo: #7d848a; --on-metal: #111316; --accent: #a3bccc; }
+[data-palette="ivory"] { --bg: #f5f2ec; --surface: #fdfcf9; --raised: #e9e4da; --ink: #1a1b1e; --soft: #55544f; --metal: #7d6128; --metal-hi: #c9a75f; --metal-lo: #5c4617; --on-metal: #fffdf6; --accent: #1f5a48; --dark: 0; --lift: 0 18px 40px -26px #1a1b1e59; }
+[data-palette="pearl"] { --bg: #eef0f2; --surface: #fafbfc; --raised: #dfe4e8; --ink: #14181d; --soft: #4d565f; --metal: #59636c; --metal-hi: #aeb8c0; --metal-lo: #3b444c; --on-metal: #fcfdfd; --accent: #1f4a78; --dark: 0; --lift: 0 18px 40px -26px #14181d59; }
+
+/* ---------- Every strength ---------- */
+:where([data-alaziz]) body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--step-0)/1.62 var(--text); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+:where([data-alaziz]) :is(h1, h2, h3) { margin: 0 0 .5em; line-height: 1.14; text-wrap: balance; font-weight: 600; }
+:where([data-alaziz]) h1 { font: 600 var(--step-3)/1.1 var(--name); letter-spacing: -.005em; }
+:where([data-alaziz]) .az-title { font-family: var(--title); letter-spacing: .015em; } /* Engraved capitals: only names and titles of one to three words */
+:where([data-alaziz]) h2 { font: 600 var(--step-2)/1.16 var(--name); }
+:where([data-alaziz]) h3 { font: 600 var(--step-1)/1.25 var(--name); }
+:where([data-alaziz]) p { max-width: 64ch; text-wrap: pretty; }
+:where([data-alaziz]) a { color: inherit; text-decoration-color: var(--hairline); text-underline-offset: .22em; transition: text-decoration-color var(--pace); }
+:where([data-alaziz]) a:hover { text-decoration-color: currentColor; }
+:where([data-alaziz]) :focus-visible { outline: 2px solid var(--metal); outline-offset: 3px; border-radius: var(--corner); }
+:where([data-alaziz]) ::selection { background: var(--metal); color: var(--on-metal); }
+:where([class^="az-"], [class*=" az-"], .az-field > *) { box-sizing: border-box; }
+.az-soft { color: var(--soft); }
+.az-number { font-family: var(--name); font-variant-numeric: lining-nums tabular-nums; }
+.az-rule { border: 0; height: 1px; margin: var(--gap) 0; background: linear-gradient(90deg, var(--metal), var(--hairline) 45%, transparent); }
+
+.az-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--corner); padding: var(--gap); box-shadow: var(--lift); }
+.az-btn { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; padding: .5em 1.5em; border: 1px solid transparent; border-radius: var(--corner); background: var(--brand, var(--ink)); color: var(--on-brand, var(--bg)); font: 600 1.02rem/1.15 var(--name); text-decoration: none; cursor: pointer; transition: transform var(--pace) var(--settle), filter var(--pace), box-shadow var(--pace), background-color var(--pace); }
+.az-btn:hover { filter: brightness(1.07); }
+.az-btn:active { transform: translateY(1px); transition-duration: .07s; }
+.az-btn.line { background: transparent; color: var(--ink); border-color: var(--metal); }
+.az-btn.line:hover { background: color-mix(in srgb, var(--metal) 12%, transparent); filter: none; }
+.az-btn[disabled] { opacity: .5; cursor: default; filter: none; }
+.az-form { display: grid; gap: var(--gap); max-width: 30rem; } /* the whole form; each label with its field is an .az-field */
+.az-field { display: grid; gap: .35em; }
+.az-field > :is(input, select, textarea) { min-height: 46px; box-sizing: border-box; width: 100%; padding: .55em .8em; color: var(--ink); background: color-mix(in srgb, var(--raised) 55%, var(--bg)); border: 1px solid color-mix(in srgb, var(--soft) 62%, transparent); border-radius: var(--corner); font: inherit; }
+.az-field > :is(input, select, textarea):focus-visible { border-color: var(--metal); outline-offset: 0; }
+
+/* Bones for ordinary pages; arrange them differently from site to site */
+.az-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem clamp(1rem, 3vw, 2rem); padding: .8rem 0; }
+.az-bar > :first-child { margin-right: auto; font: 600 1.15rem/1.2 var(--name); text-decoration: none; }
+.az-bar a { display: inline-flex; align-items: center; min-height: 44px; min-width: 40px; text-decoration: none; }
+.az-split { display: grid; grid-template-columns: minmax(12rem, .5fr) 1fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: start; }
+.az-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+.az-list > * { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.5rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--hairline); } /* name, figure, then a line of text over both */
+.az-list > * > :nth-child(3) { grid-column: 1 / -1; margin: 0; color: var(--soft); }
+.az-list :is(h3, p) { margin: 0; }
+@media (max-width: 760px) { .az-split { grid-template-columns: 1fr; } }
+
+/* A picture of a real material. Words stand straight on it, in a soft pool of shade and never in a box:
+   <section class="az-material" style="background-image:url(silk.webp)"><div class="az-calm">…</div></section>
+   Set pictures as background-image, not through a variable: inside a variable the browser looks for them beside this file. */
+.az-material { position: relative; isolation: isolate; overflow: clip; background: var(--bg) center / cover no-repeat; }
+.az-calm { position: relative; }
+.az-calm::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) var(--shade, 62%), transparent), transparent); }
+
+/* ---------- Clear: metal has a body, and one surface is a material ---------- */
+:is([data-alaziz="clear"], [data-alaziz="full"]) .az-btn:not(.line) { color: var(--on-metal); border-color: color-mix(in srgb, var(--metal-lo) 80%, #000); background: linear-gradient(176deg, var(--metal-hi), var(--metal) 38%, color-mix(in srgb, var(--metal) 82%, var(--metal-lo)) 100%); box-shadow: 0 1px 0 #fff8 inset, 0 -1px 0 #0004 inset, 0 10px 22px -12px #000b; }
+:is([data-alaziz="clear"], [data-alaziz="full"]):is([data-palette="ivory"], [data-palette="pearl"]) .az-btn:not(.line) { background: linear-gradient(176deg, color-mix(in srgb, var(--metal) 84%, #fff), var(--metal) 45%, var(--metal-lo)); box-shadow: 0 1px 0 #fff5 inset, 0 12px 22px -14px #0009; }
+:is([data-alaziz="clear"], [data-alaziz="full"]) .az-card { background: linear-gradient(168deg, color-mix(in srgb, var(--raised) 70%, var(--surface)), var(--surface) 42%); }
+
+/* ---------- Full: a room with weight ---------- */
+[data-alaziz="full"] { --pace: .42s; --lift: 0 1px 0 #ffffff14 inset, 0 0 0 1px #0006, 0 34px 60px -30px #000; }
+[data-alaziz="full"] .az-card { border-color: color-mix(in srgb, var(--metal) 55%, transparent); outline: 1px solid var(--hairline); outline-offset: -8px; padding: calc(var(--gap) * 1.35); }
+[data-alaziz] .az-btn.plate { min-height: 58px; padding-inline: 2.2em; border: 0; color: #17130a; background: transparent center / 100% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 10px 12px #0009); } /* background-image: from render.sh plate */
+[data-alaziz] .az-btn.plate:hover { filter: drop-shadow(0 14px 14px #0009) brightness(1.08); }
+[data-alaziz] .az-frame { border: clamp(16px, 2.4vw, 30px) solid; border-image: none 9% fill / 1 stretch; } /* border-image-source: from render.sh frame */
+
+@media (prefers-reduced-motion: reduce) { [data-alaziz], [data-alaziz] *, [data-alaziz] *::before, [data-alaziz] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media (prefers-contrast: more) { :root { --hairline: var(--metal); --soft: var(--ink); } }

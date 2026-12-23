@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clinic-quiet
+expected_outcome: |
+  A finished, calm and trustworthy clinic page at quiet strength: order, space, good type, hairlines, no textures needed, the same texts and appointment picker still working.
+context:
+  scaffold_script: place-files.sh

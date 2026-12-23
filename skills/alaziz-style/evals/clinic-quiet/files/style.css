@@ -1,0 +1,7 @@
+body{margin:0;font-family:Verdana,sans-serif;font-size:14px;background:#eef7ff;color:#444}
+header{display:flex;justify-content:space-between;padding:16px 24px;background:#00b4d8;color:#fff;flex-wrap:wrap}header a{color:#fff;margin-left:16px}.logo{font-weight:bold;font-size:18px}
+.banner{background:linear-gradient(90deg,#00b4d8,#7b2ff7);color:#fff;text-align:center;padding:70px 20px}.banner h1{font-size:40px;margin:0 0 10px}
+.knapp{display:inline-block;background:#ff4d6d;color:#fff;padding:12px 26px;border-radius:30px;border:none;text-decoration:none;font-weight:bold;box-shadow:0 4px 0 #c9184a;cursor:pointer}.knapp:disabled{background:#ccc;box-shadow:none}
+section{max-width:1000px;margin:auto;padding:30px 20px}h2{color:#7b2ff7;text-align:center}.kort{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.kort div{background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.12)}.kort span{font-size:40px}.kort i{color:#aaa}
+#time{text-align:center}.timer{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.timer button{padding:6px 10px;border:2px solid #00b4d8;background:#fff;border-radius:10px;color:#00b4d8;cursor:pointer}.timer button.valgt{background:#00b4d8;color:#fff}.timer button:disabled{border-color:#ddd;color:#ccc}.liten{font-size:11px;color:#aaa}
+#kontakt{text-align:center}footer{text-align:center;padding:16px;background:#7b2ff7;color:#fff}@media(max-width:700px){.kort{grid-template-columns:1fr}}

@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>paint</title><script>
+/* Materials without Blender: one full-screen shader that treats the surface as a height field and lights it with three soft lamps.
+   Called by look.mjs paint. Good for grounds and cards; Blender is better for threads, gems, lettering and anything seen in the round. */
+const HEAD = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 R; uniform float seed, scale; uniform vec3 A, B, C, D; uniform vec4 calm;
+float h(vec2 p){ ivec2 i=ivec2(floor(p)); uint q=uint(i.x)*1597334677u^uint(i.y)*3812015801u^uint(int(seed))*2654435769u; q=(q^(q>>15))*2246822519u; q=(q^(q>>13))*3266489917u; q^=q>>16; return float(q>>8)/16777215.; }
+float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y); }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<7;i++){ s+=a*n(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.3; a*=.5; } return s; }
+float frizz(vec2 p){ return n(p)*.6+n(p*2.3+5.)*.28+n(p*5.1+9.)*.12; }
+float low(vec2 p){ return n(p)*.62+n(p*1.9+11.)*.38; }
+float quiet(vec2 u){ if(calm.z<=0.) return 0.; vec2 q=abs((u-calm.xy)/(calm.zw*.65)); return exp(-(q.x*q.x*q.x+q.y*q.y*q.y)); }
+struct S { vec3 color; float metal, rough, height; };`;
+const KINDS = {
+  marble: { colors: ['#0a0c0e', '#efc577', '#a8a49c'], bump: 1.4, code: `S at(vec2 p){ vec2 w=vec2(low(p*.7+3.),low(p*.7+19.))*1.5+vec2(frizz(p*4.),frizz(p*4.+9.))*.16; vec2 q=p+w; float g=0., s=0.;
+    for(int i=0;i<3;i++){ float k=float(i); vec2 r=mat2(.77,.64,-.64,.77)*q*vec2(.5+k*.45,1.1+k*.8)+k*13.; float f=n(r)-.5, e=length(vec2(dFdx(f),dFdy(f)))*R.y/9.+.02, b=max(0.,low(p*1.3+k*31.)-.42-k*.05)*3.4; float l=exp(-pow(abs(f)/(e*(.004+.018*b/(1.+k))),2.))*clamp(b*3.,0.,1.); if(i<2) g=max(g,l); else s=max(s,l*.45); }
+    vec3 c=A*(1.+.6*(fbm(p*2.)-.5)); c=mix(c,C,s*(1.-g)); return S(mix(c,B,g),g,mix(.5,.28,g),g*.02); }` },
+  stone: { colors: ['#0d0418', '#34105a', '#6f3da2', '#eec67c'], bump: 1., code: `S at(vec2 p){ vec2 w=vec2(low(p*.7+2.),low(p*.7+17.))*1.6; float f=low(p*.55+w)*9.+fbm(p*3.)*.12, r=.5+.5*cos(f*6.2832), t=clamp(.55*r+.2*(.5+.5*cos(f*27.))+.4*(low(p*.8+9.)-.5)+.1,0.,1.); vec3 c=t<.35?mix(A*.6,A,t/.35):t<.7?mix(A,B,(t-.35)/.35):mix(B,C,(t-.7)/.3);
+    vec2 q=p+w*.6+vec2(frizz(p*4.),frizz(p*4.+9.))*.16; float z=n(q*vec2(.7,1.3)+40.)-.5, e=length(vec2(dFdx(z),dFdy(z)))*R.y/9.+.02, b=max(0.,low(p*1.2+50.)-.5)*3.; float g=exp(-pow(abs(z)/(e*(.004+.02*b)),2.))*clamp(b*4.,0.,1.); return S(mix(c,D,g),g,mix(.22,.26,g),g*.02); }` },
+  silk: { colors: ['#532066'], bump: 1., code: `S at(vec2 p){ vec2 q=mat2(.82,.57,-.57,.82)*p; q+=vec2(low(p*.45+3.),low(p*.45+21.))*1.5; float f=n(q*vec2(.34,1.15)*1.15)+.38*n(q*vec2(.5,2.1)+30.), r=sqrt(pow(abs(f-.68)*2.2,2.)+.02); return S(A,.35,.42,r*.62*(1.-.7*quiet(gl_FragCoord.xy/R*vec2(1,-1)+vec2(0,1)))); }` },
+  metal: { colors: ['#d9b877'], bump: 1., code: `S at(vec2 p){ float g=n(vec2(p.x*.6,p.y*160.))*.5+n(vec2(p.x*1.4,p.y*420.)+7.)*.5; return S(A,1.,.3+.06*g,g*.0011); }` }
+};
+const TAIL = `vec3 lamp(vec3 N, vec3 V, S s, vec3 L, vec3 c, float wide){ vec3 H=normalize(L+V); float a=max(.03,s.rough*s.rough+wide), nl=max(dot(N,L),0.), nh=max(dot(N,H),0.), d=a*a/(3.14159*pow(nh*nh*(a*a-1.)+1.,2.)); vec3 f0=mix(vec3(.035),s.color,s.metal), F=f0+(1.-f0)*pow(1.-max(dot(H,V),0.),5.); return c*nl*(s.color*(1.-s.metal)/3.14159+F*d*.25); }
+void main(){ vec2 u=gl_FragCoord.xy, p=u/R.y*6.*scale+seed*3.7; float e=1.2; S s=at(p); float px=6.*scale/R.y; float hx=at(p+vec2(px*e,0)).height-at(p-vec2(px*e,0)).height, hy=at(p+vec2(0,px*e)).height-at(p-vec2(0,px*e)).height; vec3 N=normalize(vec3(-hx,-hy,2.*px*e/BUMP)), V=vec3(0,0,1);
+  vec2 g=u/R-.5; vec3 c=s.color*mix(.09,.16,s.metal); c+=lamp(N,V,s,normalize(vec3(-.75-g.x,.62-g.y,.72)),vec3(1.,.95,.88)*4.4,.1); c+=lamp(N,V,s,normalize(vec3(.9-g.x,.2-g.y,.5)),vec3(1.,.86,.68)*1.5,.08); c+=lamp(N,V,s,normalize(vec3(.1-g.x,-.9-g.y,.6)),vec3(.86,.88,1.)*.8,.14);
+  vec2 v=u/R; v.y=1.-v.y; c*=1.-.28*smoothstep(.55,1.3,length(g*2.)/1.1); c*=1.-.5*quiet(v); c=c/(1.+max(c-.8,0.)*.8); c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c)); c+=(h(u)-.5)/255.; o=vec4(c,1); }`;
+const lin = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+function paint({ kind, w, h, colors = [], seed = 1, scale = 1, calm = [] }) {
+  const k = KINDS[kind]; if (!k) throw new Error('unknown material; use ' + Object.keys(KINDS).join(', '));
+  const f = 2, big = document.createElement('canvas'), gl = big.getContext('webgl2', { preserveDrawingBuffer: true }); big.width = w * f; big.height = h * f; if (!gl || gl.drawingBufferWidth < w * f) return null; // Twice the size, then halved: soft edges
+  const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p=vec2(gl_VertexID%2*4-1,gl_VertexID/2*4-1); gl_Position=vec4(p,0,1); }'], [gl.FRAGMENT_SHADER, HEAD + k.code + TAIL.replace('BUMP', k.bump.toFixed(2))]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); }
+  gl.linkProgram(p); gl.useProgram(p); const u = n => gl.getUniformLocation(p, n), c = [...colors, ...k.colors.slice(colors.length)]; gl.viewport(0, 0, w * f, h * f); gl.uniform2f(u('R'), w * f, h * f); gl.uniform1f(u('seed'), seed); gl.uniform1f(u('scale'), scale); ['A', 'B', 'C', 'D'].forEach((n, i) => c[i] && gl.uniform3f(u(n), ...lin(c[i]))); gl.uniform4f(u('calm'), ...(calm.length === 4 ? calm : [0, 0, 0, 0])); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const out = document.createElement('canvas'); out.width = w; out.height = h; const t = out.getContext('2d'); t.imageSmoothingQuality = 'high'; t.drawImage(big, 0, 0, w, h); return out.toDataURL('image/webp', .86);
+}
+</script>

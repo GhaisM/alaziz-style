@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: restaurant-clear
+expected_outcome: |
+  A finished, exclusive looking restaurant page at clear strength with one real material, no emoji, no light boxes over pictures, the same texts and a booking form that still works.
+context:
+  scaffold_script: place-files.sh

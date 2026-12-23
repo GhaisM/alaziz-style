@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-alaziz="full" data-palette="plum">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>alaziz-style demo</title>
+<link rel="stylesheet" href="../../skills/alaziz-style/assets/alaziz.css">
+<style>
+*{box-sizing:border-box}.page{max-width:1180px;margin:auto;padding-inline:clamp(20px,5vw,60px)}.first{min-height:640px;display:flex;flex-direction:column}
+.first .az-calm{margin:auto 0}.first p{font-size:var(--step-1);max-width:32ch}.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:1.8em}
+section.page{padding-block:var(--room)}[data-alaziz=quiet] header{background-image:none!important}
+</style>
+<header class="az-material" style="background-image:url(silk.webp)"><div class="page first">
+<nav class="az-bar"><a href="#top">Noora</a><a href="#menu">Menu</a><a href="#book">Book</a></nav>
+<div class="az-calm" id="top"><h1 class="az-title">Noora</h1><p>Evening tables by the water. Twelve seats, one sitting.</p><div class="row"><a class="az-btn plate" style="background-image:url(plate.webp)" href="#book">Book a table</a><a class="az-btn line" href="#menu">See the menu</a></div></div></div></header>
+<section class="page az-split" id="menu"><h2>This week</h2><ul class="az-list">
+<li><h3>Saffron and sea bass</h3><span class="az-number">425</span><p>Slow rice, burnt lemon, brown butter.</p></li>
+<li><h3>Lamb in embers</h3><span class="az-number">390</span><p>Nine hours, black cardamom, apricot.</p></li>
+<li><h3>Quince</h3><span class="az-number">165</span><p>Cold cream, rose, salt.</p></li></ul></section>
+<section class="page az-split" id="book"><h2>Your evening</h2><form class="az-card az-form"><label class="az-field">Name<input name="name" autocomplete="name"></label><label class="az-field">Guests<select><option>Two</option><option>Three</option><option>Four</option></select></label><button class="az-btn" type="button">Confirm</button></form></section>
+</html>
