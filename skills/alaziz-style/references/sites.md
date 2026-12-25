@@ -35,6 +35,10 @@ Pick the row, then the strength. The texts, links and behaviour of the site stay
 
 Contrast 4.5:1 for text (3:1 for large), visible focus ring, `alt` that says what is seen, real `<button>` and `<a>`, reduced motion respected, pictures as WebP under about 200 kB with width and height set, the first picture preloaded (with separate phone and desktop pictures, one preload each, with the same `media` as in the CSS) and the rest `loading="lazy"`. Keep frameworks and class names; do not add a library for the look.
 
+## Two languages
+
+The style recommends a second edition in Arabic, in one sentence, and makes it only after a yes (`arabic.md`). Building with `margin-inline`, `inset-inline-start` and `text-align: start` from the first day costs nothing and leaves the door open.
+
 ## Photos the user already has
 
 Real photos beat made ones when they show the actual place or people. Bring them into one family: same darkness, same warmth, same crop. In CSS a shared treatment is enough: `filter: saturate(.85) contrast(1.05) brightness(.92)` and a gradient from `--bg` where words stand. Never change people's faces or bodies.

@@ -19,6 +19,10 @@
 
 One or two materials per page. The same light everywhere: soft from the upper left, a thin edge from the right.
 
+**One stone, many places.** Give a gem that people choose the same look small and large, each colour its own cut, standing free. A panel for choosing it is a small hall in the same marble as the page, with the stone on a turning table.
+
+**On a surface for work or play the stone rules.** A motif is laid into it as thin gold, with colour only in the few things that carry the meaning. More picture is not more expensive.
+
 ## Colour
 
 Large areas are dark and nearly neutral (or, on ivory and pearl, light and nearly neutral). The rich colour appears where light hits. Metal is under 5 % of the view. Colours that work with the recipes, dark, middle, light:
@@ -32,7 +36,7 @@ Large areas are dark and nearly neutral (or, on ivory and pearl, light and nearl
 | Onyx | `#08090b,#1c1f24,#4a5058` | `#2a2d33` | graphite |
 | Pearl | `#b9bec2,#dfe2e4,#f8f9f9` | `#c9ced2` | ivory, pearl |
 
-Metals: gold `#e8c988`, pale gold `#f2dfb4`, platinum `#d5d9dc`, rose gold `#e2b39a`. One metal per page. Warm light on dark neutral grounds turns brown on screen: cool the ground slightly (`#0a0f10` rather than `#120d08`).
+Metals: gold `#e8c988`, pure 24-carat gold `#ffcb70` (names, one small treasure), pale gold `#f2dfb4`, platinum `#d5d9dc`, rose gold `#e2b39a`. One metal per page. Warm light on dark neutral grounds turns brown on screen: cool the ground slightly (`#0a0f10` rather than `#120d08`).
 
 Colour for state (error, success) stays muted and always comes with a word or a shape.
 
@@ -40,13 +44,14 @@ Colour for state (error, success) stays muted and always comes with a word or a 
 
 Geometric arabesque: stars of 8 or 12 points, woven bands, spirals of leaves, tile fields as in Granada. Inspiration, not copy: simple, large, calm, one level of detail. `render.sh lattice` makes the woven star field. In CSS a border or divider may carry it as a small SVG in one thin line.
 
+- Small and dense looks more expensive than large. When a pattern feels wrong, first make it half as big. For empty surfaces a micro ornament of 20–24 px (a star net, a fine tendril) at 4–8 % strength: found from close by, never noticed from afar. Tendrils, star nets and spirals, not pyramids or plain checks.
 - A pattern never competes with words. Let it fade out towards the text (`--calm x,y,w,h`), or keep it to an edge.
 - Not: church windows, fleur-de-lis, coats of arms, baroque scrolls, playing-card ornament.
 - Mirrored organic patterns grow eyes and faces. Turn or shift instead of mirroring. A round glowing thing with a dark rim, and rings in stone, also look like eyes: use a star or an eight-sided shape, or another `--seed`.
 
 ## Type
 
-Names and headings have character, text is quiet, figures are strong. Bundled under the Open Font License: **Cinzel** (titles, names; short words only), **Fraunces** (headings, figures, buttons), **EB Garamond** (text). They cover western European letters, including æ ø å; for Arabic pair with Amiri or Noto Naskh Arabic, for others check first.
+Names and headings have character, text is quiet, figures are strong. Bundled under the Open Font License: **Cinzel** (titles, names; short words only), **Fraunces** (headings, figures, buttons), **EB Garamond** (text). They cover western European letters, including æ ø å; for Arabic there are three partners in the same folder (Reem Kufi, El Messiri, Amiri; see `arabic.md`), for others check first.
 
 - A site that already has a good typeface keeps it, above all at quiet strength and in dashboards. Change sizes, weight and space instead.
 - At most three families. Capitals only for short titles, with a little extra spacing. Text never under 13 px, body 17–19 px.

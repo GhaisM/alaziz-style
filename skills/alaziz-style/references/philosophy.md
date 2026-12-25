@@ -26,6 +26,16 @@ Expensive is not the same as much. Expensive is: few things, each of them finish
 | "Can you make it tidier when I hover" | The pop-up covered and repeated | One panel, one place, same edge as the rest |
 | "I like the low sounds, not the high ones or the Windows-like ones" | System pings feel cheap | Weight: wood, leather, stone, gold on cloth |
 | "Almost no difference between the sounds" | All were deep in the same way | Vary material, rhythm and length, not only pitch |
+| "No instruments" | A drum or a bowl turns a sound into a jingle | Stone, water, metal parts, locks and bolts: things, not music |
+| "It looks like wool or cardboard" | A painted picture with equally thick, raised strokes and flat houses | True depth and light, sharp buildings, thin strokes only in sky, water and hills |
+| "The houses look as if they fly" | Things in one picture stood on different lines | One ground line, one light, a shadow at every foot |
+| "I don't like the gold frame around the stone" | The setting competed with the gem | Let the stone stand free, in a small foot or cup |
+| "Zoom out, much more" | The pattern was drawn too large | Small and dense beats large. On empty surfaces ornament of 20–24 px, seen only from close by |
+| "Is it 24 carat?" | The gold looked like brass | Pure gold is deep and warm: `#ffcb70` |
+| "It is hard to see when I choose yellow" | One colour of eight was never tried on the gold plate | Try every variant on every ground |
+| "The background goes away when I hover" | The hover rule replaced the picture | Add light only |
+| "Is there an easier way to see who I am?" | A small word had to be searched for | Show it with material: one's own name on a gold plate, the host with a key |
+| "There is a gap when I make the window smaller" | Two parts were placed by two different numbers | Parts that touch share one variable; try odd window sizes, not only the usual ones |
 
 Two habits made the work good, and are worth more than any recipe: **several proposals side by side, including your own ideas**, and **changing only what was pointed at**, then looking for the same fault elsewhere.
 
@@ -78,6 +88,8 @@ People feel relationship before they see it. Give things that belong together th
 - **Buttons say what will happen now.** If a code has been typed, "Create room" becomes "Join"; do not show both.
 - **Information lives where the eye already is.** A total stands on the thing it counts, not in a menu.
 - **A difference that matters can be seen without reading**: visiting or locked in, open or closed, paid or not.
+- **You find yourself at a glance.** What is mine, who leads, whose turn it is: each has its own material or thing, and only one of them glows.
+- **The picture may know what happens.** One window lit for each guest who has arrived says more than a counter. It changes only when something happens; where people work or play, nothing moves by itself.
 - **An entrance.** The first second decides the feeling. On full strength something opens; on quiet the page is simply there, complete and at once.
 - **Plan phone, tablet and desktop separately**: what lies where, what the thumb reaches, what may be left out. A phone is not a narrow desktop.
 - **Beauty never costs patience.** No waiting for an effect, no scroll that is taken over, no text that arrives late.

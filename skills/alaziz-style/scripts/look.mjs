@@ -6,6 +6,7 @@
    check <url>                                                 what breaks the style or the page, in a few lines (--do for other states)
    same <old> <new> --do "js" --do "js" …                      did words, links or behaviour change? steps run on both pages
    paint <marble|stone|silk|metal> --out f.webp --size WxH    a material drawn by the graphics chip, for when Blender is missing
+   letters "<text>" --out f.png [--font f --weight .012 --space .16]       joined letters (Arabic) as a shape for render.sh "chisel --mask f.png"
    <url> may be a file. A look may also be a folder with look.css and pictures, or "none" for the page as it is. */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -86,6 +87,13 @@ const inspect = () => {
   const main = [...faces].filter(([, n]) => n > 1).map(([f]) => f); if (main.length > 3) add(2, `${main.length} typefaces: ${main.join(', ')}`);
   const missing = [...document.images].filter(i => !i.hasAttribute('alt')).length; if (missing) add(2, `${missing} pictures without alt`);
   const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } }).map(r => r.cssText).join('\n'); if (/@keyframes|transition/.test(css) && !/prefers-reduced-motion/.test(css)) add(2, 'motion without a prefers-reduced-motion rule'); if (/(button|a|\.btn)[^{]*\{[^}]*outline:\s*(none|0)/.test(css) && !/:focus-visible/.test(css)) add(2, 'focus ring removed without a :focus-visible style');
+  const arab = words.filter(e => /[\u0620-\u064a]/.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(''))); if (arab.length) { // Arabic letters hang together and stand higher and lower than Latin ones
+    const apart = arab.filter(e => parseFloat(getComputedStyle(e).letterSpacing)); if (apart.length) add(1, `letter-spacing tears Arabic letters apart: ${[...new Set(apart.map(name))].slice(0, 4).join(', ')}`);
+    const way = arab.filter(e => getComputedStyle(e).direction !== 'rtl'); if (way.length > arab.length / 2) add(1, 'Arabic text without dir="rtl"');
+    const east = words.filter(e => /[\u0660-\u0669]/.test(e.textContent)); if (east.length) add(2, `eastern digits, this style uses 0-9: ${name(east[0])}`);
+    const tight = arab.filter(e => { const s = getComputedStyle(e); return s.overflowY !== 'visible' && parseFloat(s.lineHeight) < parseFloat(s.fontSize) * 1.45; }); if (tight.length) add(1, `dots and hamza may be cut off (overflow, low line-height): ${[...new Set(tight.map(name))].slice(0, 4).join(', ')}`);
+    if (document.documentElement.lang.startsWith('ar')) { const left = words.filter(e => !e.closest('[lang]:not(html),[translate=no]') && /[a-zA-Z\u00c0-\u017f]{3,}/.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').replace(/\S+@\S+|https?:\S+/g, ''))); if (left.length) add(2, `not in Arabic (mark names that shall stay with translate="no"): ${[...new Set(left.map(e => '"' + e.textContent.trim().slice(0, 24) + '"'))].slice(0, 5).join(', ')}`); const pic = [...document.querySelectorAll('[alt],[aria-label],[placeholder],[title]')].flatMap(e => ['alt', 'aria-label', 'placeholder', 'title'].map(a => e.getAttribute(a)).filter(t => t && /[a-zA-Z\u00c0-\u017f]{3,}/.test(t) && !/@/.test(t))); if (pic.length) add(2, `hidden texts not in Arabic: "${[...new Set(pic)].slice(0, 3).join('", "')}"`); }
+  }
   const spread = [...document.querySelectorAll('body *')].filter(e => seen(e) && /bounce|elastic|wobble|jello/i.test(getComputedStyle(e).animationName)); if (spread.length) add(2, `toy-like motion: ${name(spread[0])}`);
   return { found, photo: photo.filter(p => p.width * p.height > 200).slice(0, 26) };
 };
@@ -116,4 +124,12 @@ async function paint() {
   const [w, h] = pair(one('size'), '1600x900'), out = one('out', `${target}.webp`), p = await open(web(join(here, 'paint.html')), 400, 300), data = await p.run(`paint(${JSON.stringify({ kind: target, w, h, colors: one('colors', '').split(',').filter(Boolean), seed: Number(one('seed', 1)), scale: Number(one('scale', 1)), calm: one('calm', '').split(',').filter(Boolean).map(Number) })})`);
   if (!data) { console.log('FAIL the graphics chip refused; use a smaller --size'); return 1; } mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, Buffer.from(data.split(',')[1], 'base64')); console.log(`DONE ${out} ${w}x${h} ${Math.round(statSync(out).size / 1024)}kB`);
 }
-try { await stop(await ({ sheet, check, same, paint }[command] || (() => { console.log('FAIL unknown command'); return 1; }))() || 0); } catch (e) { console.log('FAIL ' + e.message.split('\n')[0]); await stop(1); }
+/** The browser joins Arabic letters, which Blender does not. White on nothing, 2400 wide. --weight thickens the strokes a little, so that thin joints survive the chisel; --space sets words further apart. */
+async function letters() {
+  const arabic = /[\u0590-\u08ff]/.test(target), font = one('font', join(here, '../assets/fonts', arabic ? 'reem-kufi-600.woff2' : 'cinzel-600.woff2')), out = one('out', 'letters.png'), p = await open('about:blank', 400, 300);
+  const data = await p.run(`(async () => { const f = new FontFace('L', 'url(data:font/woff2;base64,${readFileSync(font).toString('base64')})'); document.fonts.add(await f.load()); const text = ${JSON.stringify(target)}, w = ${Number(one('weight', arabic ? .012 : 0))}, c = document.createElement('canvas'), x = c.getContext('2d'), set = s => { x.font = s + 'px L'; x.direction = ${arabic} ? 'rtl' : 'ltr'; x.textAlign = 'left'; x.wordSpacing = s * ${Number(one('space', arabic ? .16 : 0))} + 'px'; }; set(400);
+    const m = x.measureText(text), e = w * 200, wide = m.actualBoundingBoxLeft + m.actualBoundingBoxRight + 2 * e, s = 2380 / wide; c.width = 2400; c.height = Math.round((m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + 2 * e) * s + 20); set(400 * s); x.fillStyle = x.strokeStyle = '#fff'; x.lineWidth = Math.max(.01, w * 400 * s); x.miterLimit = 3;
+    const at = [10 + (m.actualBoundingBoxLeft + e) * s, 10 + (m.actualBoundingBoxAscent + e) * s]; x.fillText(text, ...at); if (w) x.strokeText(text, ...at); return c.toDataURL('image/png'); })()`);
+  mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, Buffer.from(data.split(',')[1], 'base64')); console.log(`DONE ${out}`);
+}
+try { await stop(await ({ sheet, check, same, paint, letters }[command] || (() => { console.log('FAIL unknown command'); return 1; }))() || 0); } catch (e) { console.log('FAIL ' + e.message.split('\n')[0]); await stop(1); }

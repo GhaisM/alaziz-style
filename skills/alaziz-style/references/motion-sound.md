@@ -6,6 +6,7 @@ Everything moves as if it had weight. It starts a little late, travels calmly an
 
 - Curves: `cubic-bezier(.22,.8,.25,1)` to land, `cubic-bezier(.5,0,.2,1)` to travel. Small answers .12–.2 s, panels .3–.45 s, an entrance up to 1.6 s and only once per visit.
 - Move `transform` and `opacity` only. Let light follow: a shadow that shortens as a thing lands says more than a larger jump.
+- Hover: a calm, warm light from within, or one gleam along the edge. The shape, the size and the picture stay as they are.
 - One moving thing at a time. The eye follows it from where it was to where it will be; then the number changes.
 - Feedback within 100 ms, even when the full movement takes longer.
 - Never hide content until a script has run, never take over scrolling, never make anybody wait for an effect. A click during an animation finishes it.
@@ -13,11 +14,11 @@ Everything moves as if it had weight. It starts a little late, travels calmly an
 
 By strength: **quiet**, only answers to touch. **Clear**, also panels, and one slow movement of light over the material. **Full**, also an entrance, objects that travel, and number reels.
 
-Ideas that fit: doors or cloth that part; a bolt drawn before a panel opens; light that sweeps once over a chiselled name; a seal pressed down on confirmation; a card turned over with its thickness showing; an arch that grows lighter as one passes. Number reels: each figure is a drum behind one shared window; the drums stop one after another, .25 s apart, with a firm stop. No plus, no equals sign, no sum beside it if the figure is told elsewhere.
+Ideas that fit: doors or cloth that part; a bolt drawn before a panel opens; light that sweeps once over a chiselled name; a seal pressed down on confirmation; a card turned over with its thickness showing; an arch that grows lighter as one passes. Number reels: each figure is a cylinder behind one shared window; the cylinders stop one after another, .25 s apart, with a firm stop. No plus, no equals sign, no sum beside it if the figure is told elsewhere.
 
 ## Sound: deep and expensive
 
-Only when asked for on ordinary sites. In games and apps it belongs, with a switch that is remembered. Everything comes from heavy things meeting soft things: oak, leather, silk, stone, thick crystal, gold bars, bronze, a padded door. Never bright bells, coins that tinkle, beeps, whooshes from films, or anything that resembles a system sound.
+Only when asked for on ordinary sites. In games and apps it belongs, with a switch that is remembered. Everything comes from heavy things meeting soft things: oak, leather, silk, stone, thick crystal, gold bars, iron bolts, a padded door. Never instruments (drums, gongs, bowls, bells, chords), coins that tinkle, beeps, whooshes from films, or anything that resembles a system sound. Mechanical things are welcome: a lock, a bolt, a watch movement.
 
 Ready to use, no files to load: copy `assets/sound/` into the project.
 
@@ -53,7 +54,9 @@ Describe the material, the contact, the distance and the room, then what it must
 | Value | Two solid gold bars laid gently on thick felt, dense low metallic knock, very short decay, not coins, not bright |
 | Open | Heavy velvet curtain drawn aside, slow, soft and low, ending in a padded stop, large carpeted room |
 | Door | Massive padded door with a well-oiled iron bolt, bolt slides, door swings slowly, low air movement, deep soft close |
-| Notice | One low strike on a large bronze bowl wrapped in cloth, dark, warm, fades within two seconds, no bell |
+| Notice | Two smooth river stones set down on a marble slab, one after the other, low and calm, close, dry stone room, no ringing |
+| A great moment | A huge stone door rolls aside and comes to rest, deep rumble, one soft final thud, large marble hall, no music, no drums |
+| Water, nature | A slow drop into a deep stone basin, dark and round, short, close, no splash |
 | Step | Small weighted stone figure set down on thick felt, one tiny deep tap, extremely close and dry |
 | Ambience | Very quiet marble courtyard at night, distant slow water, no birds, no music, seamless |
 

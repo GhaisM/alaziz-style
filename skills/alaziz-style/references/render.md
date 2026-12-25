@@ -21,6 +21,7 @@ bash S/render.sh "inlay --svg motif.svg --out hero.webp --size 1600x900 --colors
 bash S/render.sh "relief --svg motif.svg --out hero.webp --size 1600x900 --colors #e3e6e8,#fbfbfa,#1f4a78"  # strokes: smooth rods on matt plaster, true shadows. For light, calm pages. An element with id="accent…" gets the third colour
 bash S/render.sh "chisel --svg logo.svg --out logo.webp --size 900"                                  # filled shapes: cut metal
 bash S/render.sh "chisel --text NOORA --font brand.ttf --out name.webp --size 1200 --colors #e8c988"
+node S/look.mjs letters "نورة" --out letters.png && bash S/render.sh "chisel --mask letters.png --out name-ar.webp --size 1200"   # Arabic: the browser joins the letters, Blender cuts them
 ```
 
 Draw with a `viewBox` in the picture's own proportions, one line weight, few and long lines, large empty parts, and something that runs off the edge. Use plain `path`, `circle`, `rect`, `line`; no text, gradients, masks or `<use>`. Lettering keeps the real words in the HTML (`<h1>` with the picture as `background`, or `alt`).
@@ -44,6 +45,10 @@ On a 16-thread laptop without a graphics card a 1600x900 final took about 5 s (m
 Never do these to save time: fewer samples without denoising, denoising without guides, scaling a small render up, or saving below WebP quality 75 on smooth dark surfaces (it gives bands).
 
 Long lists: run them in the background and go on with the page meanwhile.
+
+## A painting that lives
+
+When the user wants a painted scene, or has one (their own, or made with AI at their wish), do not paint it again: cut it into layers by distance (sky, hills, houses, bridge, water, tree), set them in true depth in Blender, and move only what moves in life: water, smoke, leaves, a lit window, slowly. Eight seconds that end where they began, 24 frames a second, H.264, silent, under about 3 MB; the still picture is the first frame and stands there at once. Reduced motion and slow lines keep the still one. One upright edition for phones, cropped so that the important things are seen. iPhones only play a film from a server that answers requests for parts of a file (`206`). Look for rings in windows that turn into eyes, and for letters that are not letters, and mend them.
 
 ## A new recipe
 

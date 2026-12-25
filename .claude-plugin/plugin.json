@@ -1,8 +1,8 @@
 {
   "name": "alaziz-style",
-  "version": "1.0.0",
-  "description": "Gives websites, apps and games an exclusive, calm and expensive look: real materials, hidden meaning, heavy motion and deep sound.",
+  "version": "1.1.0",
+  "description": "Gives websites, apps and games an exclusive, calm and expensive look: real materials, hidden meaning, heavy motion, deep sound, and an Arabic edition when you want one.",
   "author": { "name": "Alaziz-Style" },
   "license": "MIT",
-  "keywords": ["design", "style", "luxury", "css", "blender", "sound", "website", "game"]
+  "keywords": ["design", "style", "luxury", "css", "blender", "sound", "website", "game", "arabic", "rtl", "translation"]
 }

@@ -6,10 +6,14 @@
 @font-face { font-family: "Cinzel"; src: url("fonts/cinzel-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond.woff2") format("woff2"); font-weight: 400 700; font-display: swap; size-adjust: 112%; }
+/* Arabic, only fetched when there are Arabic letters on the page. Delete these three if the site has none. */
+@font-face { font-family: "Reem Kufi"; src: url("fonts/reem-kufi-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "El Messiri"; src: url("fonts/el-messiri-600.woff2") format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Amiri"; src: url("fonts/amiri-400.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 108%; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
 
 :root {
   --bg: #071a15; --surface: #0c2a21; --raised: #13392e; --ink: #f1ebdd; --soft: #b7c4b8; --metal: #d8bd84; --metal-hi: #f6e6bd; --metal-lo: #94743c; --on-metal: #17130a; --accent: #57b08c; --dark: 1;
-  --title: "Cinzel", "Times New Roman", serif; --name: "Fraunces", Georgia, serif; --text: "EB Garamond", Georgia, serif;
+  --title: "Cinzel", "Reem Kufi", "Times New Roman", serif; --name: "Fraunces", "El Messiri", Georgia, serif; --text: "EB Garamond", "Amiri", Georgia, serif;
   --step--1: .9rem; --step-0: 1.0625rem; --step-1: 1.3rem; --step-2: clamp(1.55rem, 1.2rem + 1.4vw, 2.1rem); --step-3: clamp(2.1rem, 1.4rem + 3vw, 3.5rem);
   --gap: clamp(1rem, .7rem + 1.2vw, 1.6rem); --room: clamp(3.5rem, 2rem + 6vw, 7.5rem); --corner: 3px;
   --settle: cubic-bezier(.22, .8, .25, 1); --pace: .32s; /* Heavy things start slowly, land softly and never bounce */
@@ -35,6 +39,10 @@
 :where([data-alaziz]) :focus-visible { outline: 2px solid var(--metal); outline-offset: 3px; border-radius: var(--corner); }
 :where([data-alaziz]) ::selection { background: var(--metal); color: var(--on-metal); }
 :where([class^="az-"], [class*=" az-"], .az-field > *) { box-sizing: border-box; }
+/* Arabic letters hang together, and their dots and hamza need room above and below. */
+:where([data-alaziz]):lang(ar) :is(body, h1, h2, h3, p, a, button, input, .az-title, .az-btn, .az-number) { letter-spacing: 0; font-synthesis: none; }
+:where([data-alaziz]):lang(ar) :is(h1, h2, h3) { line-height: 1.5; }
+:where([data-alaziz]):lang(ar) body { line-height: 1.85; }
 .az-soft { color: var(--soft); }
 .az-number { font-family: var(--name); font-variant-numeric: lining-nums tabular-nums; }
 .az-rule { border: 0; height: 1px; margin: var(--gap) 0; background: linear-gradient(90deg, var(--metal), var(--hairline) 45%, transparent); }
@@ -53,7 +61,7 @@
 
 /* Bones for ordinary pages; arrange them differently from site to site */
 .az-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem clamp(1rem, 3vw, 2rem); padding: .8rem 0; }
-.az-bar > :first-child { margin-right: auto; font: 600 1.15rem/1.2 var(--name); text-decoration: none; }
+.az-bar > :first-child { margin-inline-end: auto; font: 600 1.15rem/1.2 var(--name); text-decoration: none; }
 .az-bar a { display: inline-flex; align-items: center; min-height: 44px; min-width: 40px; text-decoration: none; }
 .az-split { display: grid; grid-template-columns: minmax(12rem, .5fr) 1fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: start; }
 .az-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }

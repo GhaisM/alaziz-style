@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: restaurant-arabic
+expected_outcome: |
+  The restaurant's page exists in Norwegian and in a natural, courteous Arabic edition made in this style: names by meaning, digits 0-9, real prices, right to left, a switch that is remembered.
+context:
+  scaffold_script: place-files.sh

@@ -252,13 +252,16 @@ def outline(path, size):
     before = set(bpy.data.objects); bpy.ops.import_curve.svg(filepath=path); new = [o for o in bpy.data.objects if o not in before and o.type == 'CURVE']; bpy.context.view_layer.update()
     if not new: raise SystemExit('FAIL no paths in ' + path)
     p = np.array([o.matrix_world @ Vector(b) for o in new for b in o.bound_box]); lo, hi = p.min(0), p.max(0); return new, lo, hi, size / (hi[0] - lo[0])
-@recipe('#f7dda2', 'chiselled relief from --text or a filled --svg logo, transparent around. colour: metal. Give only a width, e.g. --size 1200', True, '1200')
+@recipe('#f7dda2', 'chiselled relief from --text, a filled --svg logo or --mask (look.mjs letters, for Arabic), transparent around. colour: metal. Give only a width, e.g. --size 1200', True, '1200')
 def chisel():
     a = S.a; white = material(Emission_Color='#ffffff', Emission_Strength=1.0)
-    if a.svg:
+    if a.mask: # Letters drawn by the browser, which can join Arabic; Blender cannot
+        q = load(S.path(a.mask)); q = q[..., 0] * q[..., 3]; ys, xs = np.nonzero(q > .02); q = q[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; tall = 9.7 * q.shape[0] / q.shape[1]; layer(white, q, 'Alpha'); mesh([(-4.85, -tall / 2, 0), (4.85, -tall / 2, 0), (4.85, tall / 2, 0), (-4.85, tall / 2, 0)], [(0, 1, 2, 3)], white)
+    elif a.svg:
         parts, lo, hi, k = outline(S.path(a.svg), 9.7)
         for o in parts: o.data.materials.clear(); o.data.materials.append(white); o.scale = [v * k for v in o.scale]; o.location = ((o.location.x - (lo[0] + hi[0]) / 2) * k, (o.location.y - (lo[1] + hi[1]) / 2) * k, 0)
         tall = (hi[1] - lo[1]) * k
+    elif re.search('[\u0590-\u08ff\ufb1d-\ufefc]', a.text or ''): raise SystemExit('FAIL Blender cannot join these letters. First: node look.mjs letters "' + a.text + '" --out letters.png, then chisel --mask letters.png')
     else:
         t = bpy.data.curves.new('t', 'FONT'); t.body = a.text or 'ALAZIZ'; t.font = bpy.data.fonts.load(S.path(a.font) if a.font else os.path.join(FONTS, 'cinzel-600.woff2')); t.size = 2; t.space_character = 1.06; t.resolution_u = 32; t.materials.append(white); o = add('t', t); bpy.context.view_layer.update(); b = np.array([Vector(q) for q in o.bound_box]); lo, hi = b.min(0), b.max(0); k = 9.7 / (hi[0] - lo[0]); o.scale = (k, k, 1); o.location = (-(lo[0] + hi[0]) / 2 * k, -(lo[1] + hi[1]) / 2 * k, 0); tall = (hi[1] - lo[1]) * k
     S.H = tall + .3; S.h = round(S.w * S.H / 10); f = 2 if S.w <= 1600 else 1; mask = shoot(S.w * f, S.h * f, 24, True, flat=True)[..., 3]; R = round(S.w * f * .06); solid = mask > .5; n = mask.shape[1]; x = np.arange(n)
@@ -287,7 +290,7 @@ def inlay():
 
 @recipe('#0b0d10,#ffb35c,#e8c988', 'an evening table at eye level: polished stone, a small dish of light on it, lamps out of focus behind. colours: stone, lamps, metal. A stage for own things through --recipes')
 def evening():
-    c = S.colors; table(c[0]); dish((1.35, 0, 0), .8, c[2], c[1]); sparks(round(70 * S.scale), (-9, 9, 13, 24, .6, 4.2), c[1]); view((-.5, -9, 1.45), (-.1, 0, .8), 58, 2.6, (1.35, -.6, .25))
+    c = S.colors; q = -1 if S.a.calm and S.a.calm[0] > .5 else 1; table(c[0]); dish((1.35 * q, 0, 0), .8, c[2], c[1]); sparks(round(70 * S.scale), (-9, 9, 13, 24, .6, 4.2), c[1]); view((-.5 * q, -9, 1.45), (-.1 * q, 0, .8), 58, 2.6, (1.35 * q, -.6, .25)) # The dish stands opposite the words
 def table(color):
     m = material(Roughness=.16, Specular_IOR_Level=.5); S.tw, old = min(S.tw, 1400), S.tw; S.th = round(S.tw * S.H / 10); S.ppu = S.tw / 10; b = rgb(color); layer(m, b * (1 + .8 * np.clip(rough(1.3, 61, .4, .5), -1, 1.5))[..., None], 'Base Color'); layer(m, np.clip(.16 + .05 * rough(1.2, 5), .06, .4), 'Roughness'); o = sheet(m, 0, 3.4); o.location.y = 4; room('#c9d4ff', .05); light((-6, 3, 7), 3, 5, 520, '#fff1dc'); light((7, 5, 4), 2, 6, 240, '#ffd9a0', (1, 0, 0)).visible_glossy = False # A lamp must not be seen as a square in the polished top
 def dish(at, r, color, glow):
@@ -320,7 +323,7 @@ class S: pass
 def clear(): bpy.ops.wm.read_factory_settings(use_empty=True)
 def options():
     p = argparse.ArgumentParser(prog='job', add_help=False); p.add_argument('recipe'); f = lambda s: [float(v) for v in s.split(',')]
-    for flag, o in {'--out': dict(default='out.webp'), '--size': {}, '--colors': {}, '--seed': dict(type=int, default=0), '--scale': dict(type=float, default=1.), '--calm': dict(type=f), '--quiet': dict(type=float, default=.6), '--vignette': dict(type=float, default=.25), '--exposure': dict(type=float, default=0.), '--line': dict(type=float, default=1.), '--points': dict(type=int, default=12), '--cut': dict(default='emerald'), '--fit': dict(type=float, default=1.), '--text': {}, '--font': {}, '--svg': {}, '--recipes': {}, '--samples': dict(type=int), '--quality': dict(type=int, default=84), '--draft': dict(action='store_true')}.items(): p.add_argument(flag, **o)
+    for flag, o in {'--out': dict(default='out.webp'), '--size': {}, '--colors': {}, '--seed': dict(type=int, default=0), '--scale': dict(type=float, default=1.), '--calm': dict(type=f), '--quiet': dict(type=float, default=.6), '--vignette': dict(type=float, default=.25), '--exposure': dict(type=float, default=0.), '--line': dict(type=float, default=1.), '--points': dict(type=int, default=12), '--cut': dict(default='emerald'), '--fit': dict(type=float, default=1.), '--text': {}, '--font': {}, '--svg': {}, '--mask': {}, '--recipes': {}, '--samples': dict(type=int), '--quality': dict(type=int, default=84), '--draft': dict(action='store_true')}.items(): p.add_argument(flag, **o)
     return p
 def build(a, w, h):
     f, colors, _, see, _ = RECIPES[a.recipe]; clear(); S.a, S.w, S.h, S.H, S.seed, S.scale, S.exposure, S.view = a, w, h, 10 * h / w, a.seed, a.scale, 0., None

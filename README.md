@@ -16,11 +16,18 @@ A skill for Claude that makes websites, apps and games feel exclusive, expensive
 - **Makes real materials**: marble, silk, layered stone, velvet, gold threads, geometric arabesque, watch movements, gems, evening tables, plaques, frames and chiselled lettering, with one short command each.
 - **Turns your own drawings and logos into things**: gold laid into stone, a relief in plaster, cut metal.
 - **Checks the page**: contrast (also on pictures), overflow, tap targets, light boxes, missing pictures, on desktop and phone, and proves that words, links and behaviour are the same as before.
-- **Makes deep sounds** when asked: oak, leather, stone, gold and bronze. Never a bright ping.
+- **Makes deep sounds** when asked: oak, leather, stone, gold and iron. Never an instrument, never a bright ping.
+- **Recommends two languages**: yours first, and Arabic second. It only recommends it, in one sentence; nothing is made before you say yes.
 
 It never draws faces, never uses Christian symbols, and never publishes anything without asking you.
 
 ![Some of the materials](docs/materials.webp)
+
+## Arabic, thought out and not carried over
+
+![The same game in Arabic](docs/arabic.webp)
+
+When you say yes, the skill knows how: names are translated by what they mean and never by how they sound (Kulåsgata, the street of the hill, becomes شارع الربوة), the tone is that of a host, digits stay 0–9, real prices stay real, the page turns while boards, maps and photos do not, and a name can be chiselled in gold in Kufic letters. You see a table of names first and change what you like.
 
 ## Install
 
@@ -45,6 +52,7 @@ Say it in your own words, in any language:
 - "The buttons look childish, make them expensive"
 - "Give each service its own background, so that one can feel they belong together"
 - "Gjør siden eksklusiv, men rolig"
+- "Yes, make the Arabic edition too"
 
 ## What it uses
 
@@ -68,19 +76,19 @@ Tried on two ordinary websites (a restaurant and a clinic), the same request wit
 | Tokens on average | 140,000 | 158,000 |
 | Time on average | 7 minutes | 17 minutes |
 
-The requirement missed without the skill is "no brown", which is a rule of this style and not a fault in itself. One run each is a small test, so take the numbers as a hint. They are from before the last changes: afterwards the instructions were shortened, and that version has not been through the same test. The clinic made *without* the skill had the more inventive picture; the recipes `relief` and `evening` and the rule that a picture must belong to one place only were added because of that.
+The requirement missed without the skill is "no brown", which is a rule of this style and not a fault in itself. One run each is a small test, so take the numbers as a hint. They are from before the last changes: afterwards the instructions were shortened, and that version has not been through the same test. The clinic made *without* the skill had the more inventive picture; the recipes `relief` and `evening` and the rule that a picture must belong to one place only were added because of that. Version 1.1 (Arabic, new sounds, more lessons) was tried by hand on a restaurant page and with the tools' own checks, not with new independent runs; the cases are in `evals/`.
 
 ## What is inside
 
 ```
 skills/alaziz-style/
   SKILL.md                 the way of working and the rules
-  references/              philosophy · sites · materials · render · motion and sound
-  scripts/                 render.sh + studio.py (Blender) · look.mjs (proposals, checks) · sound.mjs
+  references/              philosophy · sites · materials · render · motion and sound · Arabic
+  scripts/                 render.sh + studio.py (Blender) · look.mjs (proposals, checks, joined letters) · sound.mjs
   assets/                  alaziz.css (three strengths, seven palettes) · fonts · sound engine
 docs/demo/index.html       all the parts on one page
 ```
 
 ## Licence
 
-MIT, © Alaziz-Style. The bundled fonts Cinzel, Fraunces and EB Garamond are under the SIL Open Font License.
+MIT, © Alaziz-Style. The bundled fonts Cinzel, Fraunces, EB Garamond, Reem Kufi, El Messiri and Amiri are under the SIL Open Font License.

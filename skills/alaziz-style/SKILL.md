@@ -4,11 +4,11 @@ description: >-
   Restyles websites, apps, dashboards, shops, portfolios and games so they feel exclusive, expensive and calm,
   with real materials (marble, silk, layered stone, gold, geometric arabesque), pictures that carry a hidden
   meaning, heavy unhurried motion and, on request, deep sounds. Includes ready Blender recipes, a tool that
-  shows several proposals side by side on the real page, and a page checker. Use it whenever someone says alaziz
+  shows several proposals side by side on the real page, a page checker, and how to write an Arabic edition. Use it whenever someone says alaziz
   style, or wants a page to look luxurious, exclusive, premium, fancy, elegant, high-end or less childish,
   cheap, boring, generic or AI-made, also in other languages (Norwegian: eksklusivt, fancy, dyrt, luksus,
   stilrent, "gjør den finere", "ser barnslig ut"), even if they only ask for a nicer background, button, card,
-  icon, font or sound. Not for plain bug fixes or for work where the look should stay as it is.
+  icon, font or sound, or for an Arabic edition of such a page. Not for plain bug fixes or for work where the look should stay as it is.
 ---
 
 # alaziz-style
@@ -37,6 +37,12 @@ If nobody can answer (an automated run, or the user said so), choose the strengt
 
 The user's comments are about a feeling, so find the cause behind them: "childish" is usually bright colour, thick outlines, bouncing or emoji; "messy" is too many edges; "flat" is missing light and shadow; "too much" means remove, not shrink. Change only what was pointed at, plus the same fault elsewhere.
 
+## Two languages: theirs, and Arabic
+
+This style recommends that a site speaks two languages: first the user's own, and second always Arabic. **Recommend it, once, in one sentence**, when you show the proposals or the finished page, for instance: "I would give this a second language, Arabic; say the word and I will show you the names first." Do not make any of it before the user says yes: no texts, no switch, no fonts, no `dir`. A site that already is in Arabic, or has it, needs no recommendation, and a no is not asked again.
+
+After a yes, read `references/arabic.md` before writing a single word: how names are translated (by what they mean, never by their sound), the tone, digits 0–9, what turns and what does not, the letters.
+
 ## Rules that hold every time
 
 - **Less is more.** Every sign, line and word must earn its place. When in doubt, remove. No `+`, `=`, stars, badges or labels that only decorate.
@@ -47,6 +53,9 @@ The user's comments are about a feeling, so find the cause behind them: "childis
 - **Never Christian symbols or church ornament**: no crosses, angels, church windows, medieval tracery. When a pattern is needed, the first choice is geometric arabesque.
 - **Hidden meaning stays hidden.** Pictures say something true about the place, open to more than one reading. Each picture belongs to this place only; a pretty pattern that could hang anywhere is not finished. Never explain it on the page, in alt texts or captions; tell the user only if they ask.
 - **What belongs together looks alike.** Related things share a material or a pattern, and each has its own motif.
+- **Gold on gold disappears.** Whatever has several colours (pieces, badges, states) is tried in *every* colour on *every* ground it can stand on. If one is lost, move it out in front of a dark ground and make it larger; do not put a box behind it.
+- **A touch adds light, it never takes anything away.** Hover and press may warm, lift or brighten. The picture, the frame and the size stay (write `background-color` or `filter`, not `background`, which wipes the picture).
+- **Nothing floats.** Things in one picture stand on the same ground, with the same light and a shadow where they touch.
 - **Nothing toy-like**: no emoji as icons, no confetti, no bouncing, no neon, no glass blur everywhere, no purple-to-blue gradient.
 - **Sound only when asked for** on ordinary sites (you may suggest it once). In games and apps: deep, heavy materials, never a bright ping. Always a switch.
 - Pictures come from Blender, code or the user. AI-generated pictures only if the user asks.
@@ -60,6 +69,7 @@ bash S/render.sh "silk --out look-a/hero.webp --size 1600x900 --calm .3,.5,.4,.3
 node S/look.mjs sheet index.html --look none --look look-a --look look-b --name Before --name Silk --name Lapis --out sheet.png   # also --size 1440x900 --size 390x844, --full, --clip, --do
 node S/look.mjs check index.html                                    # contrast, overflow, light boxes, brown, tap targets, errors
 node S/look.mjs same old/index.html index.html --do "document.querySelector('form button').click()"
+node S/look.mjs letters "الجمر" --out letters.png                    # joined Arabic letters, for render.sh "chisel --mask letters.png"
 node S/look.mjs paint marble --out look-a/hero.webp --size 1600x900 # when Blender is missing
 node S/sound.mjs measure sounds/                                    # is any sound too bright?
 ```
@@ -78,6 +88,7 @@ node S/sound.mjs measure sounds/                                    # is any sou
 | `materials.md` | Choosing material, colour, pattern, type; recipes in CSS |
 | `render.md` | Blender beyond the example above: own motifs, logos, speed, new recipes |
 | `motion-sound.md` | Animations, entrances, number reels, sounds, ElevenLabs |
+| `arabic.md` | Only after a yes to Arabic, or when asked about it |
 
 ## Spend few tokens, lose no quality
 
