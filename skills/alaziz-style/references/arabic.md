@@ -24,6 +24,7 @@ This holds for every text except the names of real places: buttons, headings, se
 | Bank loan (a rule) | A debt that waits | دَين مؤجّل | قرض مصرفي |
 | Audit | Someone comes and searches | تفتيش | تدقيق الحسابات |
 | Hostile takeover | Taken out of another's hands | انتزاع | استحواذ عدائي |
+| First pick (a rule) | Laying a hand on land before the others | وضع اليد | الاختيار الأول |
 | Other rules (a tab) | Small touches of one's own | لمسات خاصة | بنكهة مختلفة |
 | Advanced settings | The rules in detail | تفاصيل القواعد | الإعدادات المتقدمة |
 | Reset | Back to how it was | العودة إلى الأصل | إعادة الضبط |
@@ -34,7 +35,7 @@ This holds for every text except the names of real places: buttons, headings, se
 They are examples from one game, not a word list: find the words of this trade in the same way.
 
 - **No loanwords, also when everyone uses them.** Bank is المصرف, not بنك; a bill is نفقات, not فاتورة; the internet is الشبكة, not الإنترنت; classic is الأصيل, not كلاسيكي. Choose the Arabic word from the start, and do not defend the loanword.
-- **Indirect is not obscure.** The word must be understood at first sight by someone who has never seen the original. No old, learned or poetic word that needs explaining (الحِسبة for an audit, كبوة for a fall), and none with a second, doubtful meaning (وضع اليد is also taking land without right). Between a clever word and a clear one, take the clear one.
+- **Indirect is not obscure.** The word must be understood at first sight by someone who has never seen the original. No old, learned or poetic word that needs explaining (الحِسبة for an audit, كبوة for a fall). Between a clever word and a clear one, take the clear one.
 - **One meaning, one word.** When a word is chosen, change it in every sentence, message and screen-reader text, and see whether it now collides with another: if لفّة is a spin, a lap of the board must be called دورة.
 - **Look at it in its place.** A new word is longer, shorter or taller than the old one. Check the largest button and the smallest label, on desktop and phone; a shadda can stick out over the edge.
 - When the owner turns a word down, offer two or three new ones that start from what the thing does, and say in a few words why. Never offer a rejected word again.
