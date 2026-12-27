@@ -27,7 +27,7 @@ It never draws faces, never uses Christian symbols, and never publishes anything
 
 ![The same game in Arabic](docs/arabic.webp)
 
-When you say yes, the skill knows how: names are translated by what they mean and never by how they sound (Kulåsgata, the street of the hill, becomes شارع الربوة), the tone is that of a host, digits stay 0–9, real prices stay real, the page turns while boards, maps and photos do not, and a name can be chiselled in gold in Kufic letters. You see a table of names first and change what you like.
+When you say yes, the skill knows how: names are translated by what they mean and never by how they sound (Kulåsgata, the street of the hill, becomes شارع الربوة), everything else says what the thing does and not what the words were ("Roll the numbers" becomes لفّ العجلتين, spin the two wheels), without loanwords, the tone is that of a host, digits stay 0–9, real prices stay real, the page turns while boards, maps and photos do not, and a name can be chiselled in gold in Kufic letters. You see a table of names first and change what you like.
 
 ## Install
 
@@ -76,7 +76,7 @@ Tried on two ordinary websites (a restaurant and a clinic), the same request wit
 | Tokens on average | 140,000 | 158,000 |
 | Time on average | 7 minutes | 17 minutes |
 
-The requirement missed without the skill is "no brown", which is a rule of this style and not a fault in itself. One run each is a small test, so take the numbers as a hint. They are from before the last changes: afterwards the instructions were shortened, and that version has not been through the same test. The clinic made *without* the skill had the more inventive picture; the recipes `relief` and `evening` and the rule that a picture must belong to one place only were added because of that. Version 1.1 (Arabic, new sounds, more lessons) was tried by hand on a restaurant page and with the tools' own checks, not with new independent runs; the cases are in `evals/`.
+The requirement missed without the skill is "no brown", which is a rule of this style and not a fault in itself. One run each is a small test, so take the numbers as a hint. They are from before the last changes: afterwards the instructions were shortened, and that version has not been through the same test. The clinic made *without* the skill had the more inventive picture; the recipes `relief` and `evening` and the rule that a picture must belong to one place only were added because of that. Version 1.1 (Arabic, new sounds, more lessons) was tried by hand on a restaurant page and with the tools' own checks, not with new independent runs. Version 1.2 (translating indirectly) builds on one owner's corrections of a whole game and has not been run as a test; the cases are in `evals/`.
 
 ## What is inside
 

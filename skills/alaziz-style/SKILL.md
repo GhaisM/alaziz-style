@@ -41,7 +41,9 @@ The user's comments are about a feeling, so find the cause behind them: "childis
 
 This style recommends that a site speaks two languages: first the user's own, and second always Arabic. **Recommend it, once, in one sentence**, when you show the proposals or the finished page, for instance: "I would give this a second language, Arabic; say the word and I will show you the names first." Do not make any of it before the user says yes: no texts, no switch, no fonts, no `dir`. A site that already is in Arabic, or has it, needs no recommendation, and a no is not asked again.
 
-After a yes, read `references/arabic.md` before writing a single word: how names are translated (by what they mean, never by their sound), the tone, digits 0–9, what turns and what does not, the letters.
+After a yes, read `references/arabic.md` before writing a single word: how texts are translated, the tone, digits 0–9, what turns and what does not, the letters.
+
+**Translate indirectly, always, into any language:** say what the thing does or shows, in the word a native host would choose. Never the original's words carried over, never a loanword, never the sound of a name, and never a word so rare that it needs explaining. Only names of real places stay close to what the name itself means.
 
 ## Rules that hold every time
 

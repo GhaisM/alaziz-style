@@ -2,20 +2,46 @@
 
 Read this when the user has said yes to an Arabic edition, or asks how it would be. Until then the skill only recommends it, in one sentence, and builds nothing.
 
-**Contents:** how to go about it · how names are translated · tone · figures and money · direction · letters · the switch · before you say it is done
+**Contents:** how to go about it · say the thing, not the words · how place names are translated · tone · figures and money · direction · letters · the switch · before you say it is done
 
 The measure is the best translated games and luxury houses: it must read as if it had been thought out in Arabic, not carried over. A stiff or mechanical sentence costs more of the exclusive feeling than a cheap picture does.
 
 ## How to go about it
 
 1. Collect every text, also the ones that are easy to forget: `<title>`, description, link preview, `alt`, `aria-label`, placeholders, error messages, empty states, e-mails, dates, plurals.
-2. **Show the names first.** Places, products, rooms, sections, buttons: one table with the original, what it really means, and your Arabic. Mark the ones you doubt. Names are taste, and the owner will want to change some; that is cheaper in a table than on a page. Change what they change everywhere, also in sentences, and use what their changes teach you on the rest.
+2. **Show the names first.** Places, products, rooms, sections, buttons: one table with the original, what it really means or does, and your Arabic. Mark the ones you doubt. Names are taste, and the owner will want to change some; that is cheaper in a table than on a page. Change what they change everywhere, also in sentences, and use what their changes teach you on the rest.
 3. Build it with all texts in one file, keyed by the original, so that a missing one can be found by a test.
 4. Say honestly that an Arabic reader should look it over before it goes live, unless the owner reads Arabic.
 
-## How names are translated
+## Say the thing, not the words
 
-**By what the name really means, nearly word for word.** Look the origin up when it is hidden (old names of farms, streets, families). Then:
+This holds for every text except the names of real places: buttons, headings, settings, features, rules, messages. **Never carry the words over.** Cover the original, ask *what happens here, what does the visitor see, what is in the picture?*, and write what an Arab host would call that. If the Arabic can be turned back into the English phrase word by word, it is not finished.
+
+| Text | What it really is | So | Not |
+|---|---|---|---|
+| Roll the numbers | Two wheels are spun | لفّ العجلتين | تدوير الأرقام |
+| The compass (a rule) | You may walk backwards | عكس السير | البوصلة |
+| Bank loan (a rule) | A debt that waits | دَين مؤجّل | قرض مصرفي |
+| Audit | Someone comes and searches | تفتيش | تدقيق الحسابات |
+| Hostile takeover | Taken out of another's hands | انتزاع | استحواذ عدائي |
+| Other rules (a tab) | Small touches of one's own | لمسات خاصة | بنكهة مختلفة |
+| Advanced settings | The rules in detail | تفاصيل القواعد | الإعدادات المتقدمة |
+| Reset | Back to how it was | العودة إلى الأصل | إعادة الضبط |
+| Starting balance | What you begin with | رأس المال | الرصيد الابتدائي |
+| Sound effects | The sounds of this game | أصوات اللعبة | المؤثرات الصوتية |
+| Offline (a player) | Not here now | غائب | غير متصل |
+
+They are examples from one game, not a word list: find the words of this trade in the same way.
+
+- **No loanwords, also when everyone uses them.** Bank is المصرف, not بنك; a bill is نفقات, not فاتورة; the internet is الشبكة, not الإنترنت; classic is الأصيل, not كلاسيكي. Choose the Arabic word from the start, and do not defend the loanword.
+- **Indirect is not obscure.** The word must be understood at first sight by someone who has never seen the original. No old, learned or poetic word that needs explaining (الحِسبة for an audit, كبوة for a fall), and none with a second, doubtful meaning (وضع اليد is also taking land without right). Between a clever word and a clear one, take the clear one.
+- **One meaning, one word.** When a word is chosen, change it in every sentence, message and screen-reader text, and see whether it now collides with another: if لفّة is a spin, a lap of the board must be called دورة.
+- **Look at it in its place.** A new word is longer, shorter or taller than the old one. Check the largest button and the smallest label, on desktop and phone; a shadda can stick out over the edge.
+- When the owner turns a word down, offer two or three new ones that start from what the thing does, and say in a few words why. Never offer a rejected word again.
+
+## How place names are translated
+
+A real name (a street, a farm, a town, a family) is the one thing that is not said freely. **It is translated by what the name really means, nearly word for word.** Look the origin up when it is hidden. Then:
 
 | Rule | So | Not |
 |---|---|---|
@@ -89,4 +115,5 @@ One small button in the corner that carries the *other* language's own name in i
 - One sheet of both languages, desktop and phone. They should feel like the same house, neither like the copy.
 - `look.mjs same` with the same steps: the behaviour is untouched.
 - A test that walks through all texts and stops at the first one without Arabic.
+- Search the texts for loanwords and for phrases that can be turned back word by word. List what you find for the owner, with a suggestion for each.
 - Read every sentence once more, aloud in your head, as the guest. Whatever sounds translated, say again.
